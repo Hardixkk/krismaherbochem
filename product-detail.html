@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="theme-color" content="#1a3c2b"/>
+  <title id="pageTitle">Product | Krismaherbochem</title>
+  <meta name="description" id="pageMeta" content="Krismaherbochem Ayurvedic Medicine"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+/* ── Page layout ── */
+body{background:#f5f7f5;}
+.pd-page{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,28px);}
+
+/* ── TOP SECTION ── */
+.pd-top{
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:clamp(20px,3vw,36px);
+  align-items:start;
+  margin-bottom:24px;
+}
+
+/* ── IMAGE GALLERY (LEFT) ── */
+.gallery-panel{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 1px 6px rgba(0,0,0,.07);
+  position:sticky;
+  top:80px;
+}
+.main-img-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:14px;
+  overflow:hidden;
+  background:#f0f7f2;
+  margin-bottom:14px;
+}
+.main-img-track{
+  display:flex;height:100%;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+  will-change:transform;
+}
+.main-img-slide{
+  min-width:100%;height:100%;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:7rem;
+  background:#f0f7f2;
+}
+.main-img-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Nav arrows */
+.gal-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 2px 12px rgba(0,0,0,.15);
+  cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  z-index:5;transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.gal-btn:hover{background:#fff;transform:translateY(-50%) scale(1.1);}
+.gal-prev{left:10px;}.gal-next{right:10px;}
+/* Counter badge */
+.gal-count{
+  position:absolute;bottom:10px;right:12px;
+  background:rgba(0,0,0,.5);color:#fff;
+  font-size:.72rem;padding:3px 10px;border-radius:50px;z-index:4;
+  font-family:'DM Sans',sans-serif;font-weight:600;
+}
+/* Thumbnails */
+.thumb-row{
+  display:flex;gap:8px;overflow-x:auto;
+  scrollbar-width:none;padding-bottom:2px;
+}
+.thumb-row::-webkit-scrollbar{display:none;}
+.gal-thumb{
+  width:64px;height:64px;border-radius:10px;
+  overflow:hidden;cursor:pointer;flex-shrink:0;
+  border:2px solid #e8e8e8;transition:.2s;
+  background:#f0f7f2;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+}
+.gal-thumb.on{border-color:#2e6b46;box-shadow:0 0 0 2px rgba(46,107,70,.2);}
+.gal-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+/* Dots */
+.gal-dots{display:flex;justify-content:center;gap:5px;margin-top:12px;}
+.gal-dot{width:7px;height:7px;border-radius:50%;background:#ddd;border:none;cursor:pointer;padding:0;transition:.2s;}
+.gal-dot.on{background:#2e6b46;transform:scale(1.2);}
+
+/* ── INFO PANEL (RIGHT) ── */
+.info-panel{display:flex;flex-direction:column;gap:16px;}
+
+/* Product title card */
+.title-card{background:#fff;border-radius:20px;padding:clamp(20px,3vw,28px);box-shadow:0 1px 6px rgba(0,0,0,.07);}
+.pd-brand{font-size:.78rem;font-weight:600;color:#2e6b46;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.pd-name{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);color:#1a1a1a;line-height:1.25;margin-bottom:8px;}
+.pd-tagline{font-size:clamp(.88rem,1.8vw,.97rem);color:#666;margin-bottom:16px;line-height:1.6;}
+
+/* Rating row */
+.rating-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-bottom:16px;}
+.stars{display:flex;gap:2px;}
+.star{color:#f5a623;font-size:1rem;}
+.rating-num{font-weight:700;font-size:.95rem;color:#1a1a1a;}
+.rating-count{font-size:.82rem;color:#888;}
+.ayush-badge{display:flex;align-items:center;gap:6px;background:#e8f5ec;color:#1a5c2a;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:50px;}
+
+/* Price row */
+.price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
+.price-main{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:700;color:#1a1a1a;}
+.price-mrp{font-size:1rem;color:#999;text-decoration:line-through;}
+.price-save{font-size:.82rem;font-weight:600;color:#2e7d32;background:#e8f5e9;padding:3px 10px;border-radius:50px;}
+.pack-info{font-size:.82rem;color:#888;margin-bottom:18px;}
+
+/* Action buttons */
+.action-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.btn-cart{
+  flex:1;min-width:140px;
+  padding:14px 20px;border-radius:12px;border:none;
+  background:#2e6b46;color:#fff;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.95rem;
+  cursor:pointer;transition:.25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-cart:hover{background:#1a3c2b;transform:translateY(-2px);box-shadow:0 6px 20px rgba(46,107,70,.3);}
+.btn-wa{
+  flex:1;min-width:140px;
+  padding:14px 20px;border-radius:12px;border:none;
+  background:#25d366;color:#fff;
+  font-family:'DM Sans',sans-serif;font-weight:700;font-size:.95rem;
+  cursor:pointer;transition:.25s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;
+}
+.btn-wa:hover{background:#1ead56;transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,211,102,.3);}
+
+/* Trust badges */
+.trust-row{display:flex;gap:8px;flex-wrap:wrap;}
+.trust-badge{display:flex;align-items:center;gap:5px;font-size:.76rem;color:#555;background:#f5f5f5;padding:6px 12px;border-radius:8px;white-space:nowrap;}
+
+/* ── QUICK INFO STRIP ── */
+.quick-strip{
+  background:#fff;border-radius:16px;
+  padding:clamp(14px,2.5vw,20px) clamp(16px,3vw,24px);
+  display:flex;gap:0;
+  box-shadow:0 1px 6px rgba(0,0,0,.07);
+  overflow-x:auto;scrollbar-width:none;
+}
+.quick-strip::-webkit-scrollbar{display:none;}
+.qs-item{
+  flex:1;min-width:120px;
+  display:flex;flex-direction:column;align-items:center;
+  gap:4px;text-align:center;padding:0 12px;
+  border-right:1px solid #f0f0f0;
+}
+.qs-item:last-child{border-right:none;}
+.qs-icon{font-size:1.5rem;}
+.qs-label{font-size:.7rem;color:#888;text-transform:uppercase;letter-spacing:.05em;}
+.qs-val{font-size:.82rem;font-weight:600;color:#1a1a1a;}
+
+/* ── CONTENT SECTIONS ── */
+.content-grid{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:clamp(16px,2.5vw,24px);
+  align-items:start;
+}
+
+/* Section card */
+.sec-card{background:#fff;border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.07);overflow:hidden;margin-bottom:16px;}
+.sec-head{
+  padding:18px clamp(18px,3vw,24px);
+  border-bottom:1px solid #f5f5f5;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.05rem,2vw,1.2rem);color:#1a1a1a;margin:0;}
+.sec-head .sec-icon{font-size:1.3rem;}
+.sec-body{padding:clamp(16px,3vw,24px);}
+
+/* Uses & Benefits */
+.benefit-list{list-style:none;padding:0;margin:0;}
+.benefit-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:10px 0;border-bottom:1px solid #fafafa;
+  font-size:clamp(.84rem,1.6vw,.94rem);color:#444;
+  line-height:1.55;
+}
+.benefit-list li:last-child{border-bottom:none;padding-bottom:0;}
+.benefit-list li::before{
+  content:'✓';
+  flex-shrink:0;
+  width:20px;height:20px;
+  background:#e8f5ec;color:#2e6b46;
+  border-radius:50%;font-size:.7rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+
+/* Ingredients */
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:10px;}
+.ing-card{
+  background:#f8fdf9;border-radius:10px;
+  padding:12px 14px;border-left:3px solid #4caf78;
+}
+.ing-name{font-weight:600;font-size:.85rem;color:#1a3c2b;margin-bottom:3px;}
+.ing-role{font-size:.76rem;color:#666;}
+
+/* Dosage table */
+.dose-table{width:100%;border-collapse:collapse;}
+.dose-table th{background:#f0f7f2;padding:10px 14px;text-align:left;font-size:.82rem;font-weight:700;color:#1a3c2b;border-bottom:2px solid #d8eedd;}
+.dose-table td{padding:10px 14px;font-size:.85rem;color:#444;border-bottom:1px solid #f5f5f5;}
+.dose-table tr:last-child td{border-bottom:none;}
+.dose-table tr:nth-child(even) td{background:#fafdf9;}
+
+/* Disclaimer */
+.pd-disclaimer{
+  background:#fff8e1;border:1px solid #ffe082;
+  border-radius:12px;padding:14px 18px;margin:0;
+}
+.pd-disclaimer p{font-size:.8rem;color:#7a5c00;margin:0;line-height:1.6;}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:80px;}
+
+/* FAQ */
+.faq-item2{border-bottom:1px solid #f5f5f5;padding:0;}
+.faq-item2:last-child{border-bottom:none;}
+.faq-q2{
+  width:100%;background:none;border:none;
+  padding:14px 0;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;
+  color:#1a1a1a;cursor:pointer;text-align:left;gap:12px;
+  -webkit-tap-highlight-color:transparent;
+}
+.faq-q2 .fq-arrow{flex-shrink:0;font-size:1rem;color:#2e6b46;transition:.25s;}
+.faq-item2.open .fq-arrow{transform:rotate(45deg);}
+.faq-a2{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.faq-item2.open .faq-a2{max-height:300px;padding-bottom:14px;}
+.faq-a2 p{font-size:.84rem;color:#555;line-height:1.65;margin:0;}
+
+/* Related products */
+.related-scroll{display:flex;flex-direction:column;gap:10px;}
+.rel-card{
+  display:flex;gap:12px;align-items:center;
+  padding:10px;border-radius:12px;background:#fafafa;
+  cursor:pointer;transition:.2s;text-decoration:none;color:inherit;
+  border:1px solid #f0f0f0;
+}
+.rel-card:hover{background:#f0f7f2;border-color:#c8e6c9;}
+.rel-img{
+  width:56px;height:56px;border-radius:9px;
+  background:#e8f5ec;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;overflow:hidden;
+}
+.rel-img img{width:100%;height:100%;object-fit:cover;}
+.rel-info h4{font-size:.88rem;font-weight:600;color:#1a1a1a;margin-bottom:3px;font-family:'DM Sans',sans-serif;}
+.rel-info p{font-size:.75rem;color:#888;margin:0;}
+
+/* Key features strip */
+.kf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.kf-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px;background:#f8fdf9;border-radius:12px;}
+.kf-icon{font-size:1.6rem;}
+.kf-label{font-size:.72rem;font-weight:600;color:#1a3c2b;text-transform:uppercase;letter-spacing:.04em;}
+.kf-val{font-size:.78rem;color:#555;}
+
+/* Back link */
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.88rem;font-weight:600;color:#2e6b46;
+  margin-bottom:16px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.back-link:hover{color:#1a3c2b;}
+
+/* Mobile adjustments */
+@media(max-width:960px){
+  .pd-top{grid-template-columns:1fr;}
+  .gallery-panel{position:static;}
+  .content-grid{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+}
+@media(max-width:640px){
+  .action-row{gap:10px;}
+  .trust-row{gap:6px;}
+  .qs-item{min-width:90px;}
+  .ing-grid{grid-template-columns:1fr 1fr;}
+  .kf-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:420px){
+  .action-row{flex-direction:column;}
+  .ing-grid{grid-template-columns:1fr;}
+}
+
+/* Mobile search bar */
+.mobile-search-bar{display:none;padding:9px 16px;background:#fff;border-bottom:1px solid #eee;position:relative;z-index:999;}
+.mobile-search-bar .msb-inner{display:flex;align-items:center;gap:8px;background:#f0f7f2;border-radius:50px;padding:9px 15px;}
+.mobile-search-bar input{border:none;background:transparent;outline:none;font-family:'DM Sans',sans-serif;font-size:.9rem;color:#1a1a1a;width:100%;}
+@media(max-width:640px){.mobile-search-bar{display:block;}}
+  </style>
+</head>
+<body>
+
+<div class="banner">🌿 100% Natural Ayurvedic Formulations | GMP &amp; Ayush Certified | Free Shipping on Orders ₹500+</div>
+
+<div class="mobile-search-bar">
+  <div class="msb-inner"><span>🔍</span><input type="text" id="mobileSearch" placeholder="Search medicines…" autocomplete="off" oninput="doMobSearch(this.value)"/></div>
+  <div class="search-results" id="mobileSearchResults"></div>
+</div>
+
+<header>
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo"><img src="logo.jpg" alt="KHF Logo" style="height:44px;width:44px;object-fit:contain;border-radius:50%;"> Krismaherbochem</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="search-wrapper">
+        <div class="nav-search"><span>🔍</span><input type="text" id="navSearch" placeholder="Search medicines…" autocomplete="off"/></div>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">Home</a><span>›</span>
+    <a href="products.html">Products</a><span>›</span>
+    <span id="bcName">Loading…</span>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="pd-page">
+
+  <!-- Back -->
+  <div class="back-link" onclick="history.back()">← Back to Products</div>
+
+  <!-- ══ TOP: Gallery + Info ══ -->
+  <div class="pd-top">
+
+    <!-- LEFT: Image Gallery -->
+    <div class="gallery-panel">
+      <div class="main-img-wrap">
+        <div class="main-img-track" id="galTrack"></div>
+        <button class="gal-btn gal-prev" id="galPrev" style="display:none" onclick="galMove(-1)">&#8249;</button>
+        <button class="gal-btn gal-next" id="galNext" style="display:none" onclick="galMove(1)">&#8250;</button>
+        <div class="gal-count" id="galCount" style="display:none"></div>
+      </div>
+      <div class="thumb-row" id="thumbRow"></div>
+      <div class="gal-dots" id="galDots"></div>
+    </div>
+
+    <!-- RIGHT: Info Panel -->
+    <div class="info-panel">
+
+      <div class="title-card">
+        <div class="pd-brand">Krismaherbochem</div>
+        <h1 class="pd-name" id="pdName">—</h1>
+        <p class="pd-tagline" id="pdTagline">—</p>
+
+        <div class="rating-row">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star" style="color:#ddd">★</span>
+          </div>
+          <span class="rating-num">4.2</span>
+          <span class="rating-count">/ 5 · 128 reviews</span>
+          <span class="ayush-badge">🏛️ Ayush Certified</span>
+        </div>
+
+        <div class="price-row" id="priceRow">
+          <span class="price-main" id="priceMain">—</span>
+          <span class="price-mrp" id="priceMrp" style="display:none"></span>
+          <span class="price-save" id="priceSave" style="display:none"></span>
+        </div>
+        <div class="pack-info" id="packInfo"></div>
+
+        <div class="action-row">
+          <button class="btn-cart" onclick="showCopied(this)">
+            🛒 Add to Enquiry
+          </button>
+          <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.570-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Enquiry
+          </a>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-badge">✓ GMP Certified</span>
+          <span class="trust-badge">🌿 100% Natural</span>
+          <span class="trust-badge">🚚 Fast Delivery</span>
+          <span class="trust-badge">↩ Easy Returns</span>
+        </div>
+      </div>
+
+      <!-- Quick Info Strip -->
+      <div class="quick-strip">
+        <div class="qs-item"><span class="qs-icon">💊</span><span class="qs-label">Form</span><span class="qs-val" id="qsForm">Syrup</span></div>
+        <div class="qs-item"><span class="qs-icon">🌿</span><span class="qs-label">Type</span><span class="qs-val">Ayurvedic</span></div>
+        <div class="qs-item"><span class="qs-icon">🏭</span><span class="qs-label">Brand</span><span class="qs-val">Krisma</span></div>
+        <div class="qs-item"><span class="qs-icon">📦</span><span class="qs-label">Pack</span><span class="qs-val" id="qsPack">200ml</span></div>
+        <div class="qs-item"><span class="qs-icon">✅</span><span class="qs-label">Suitable</span><span class="qs-val">Adults &amp; Kids</span></div>
+      </div>
+
+    </div>
+  </div><!-- /pd-top -->
+
+  <!-- ══ CONTENT: Details + Sidebar ══ -->
+  <div class="content-grid">
+
+    <!-- LEFT: Detailed Info -->
+    <div>
+
+      <!-- Uses -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">💊</span><h2>Uses &amp; Indications</h2></div>
+        <div class="sec-body">
+          <ul class="benefit-list" id="usesList"></ul>
+        </div>
+      </div>
+
+      <!-- Benefits -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">✅</span><h2>Key Benefits</h2></div>
+        <div class="sec-body">
+          <ul class="benefit-list" id="benefitsList"></ul>
+        </div>
+      </div>
+
+      <!-- Ingredients -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">🌿</span><h2>Ingredients</h2></div>
+        <div class="sec-body">
+          <div class="ing-grid" id="ingGrid"></div>
+        </div>
+      </div>
+
+      <!-- Dosage -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">📋</span><h2>Dosage &amp; How to Use</h2></div>
+        <div class="sec-body">
+          <table class="dose-table" id="doseTable"></table>
+          <div style="margin-top:14px;padding:12px 16px;background:#f0f7f2;border-radius:10px;font-size:.84rem;color:#2e6b46;display:flex;align-items:center;gap:8px;">
+            <span style="font-size:1.1rem;">💡</span>
+            <span>Best taken after meals. Shake the bottle well before each use. Store in a cool, dry place.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Features -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">⭐</span><h2>Key Features</h2></div>
+        <div class="sec-body">
+          <div class="kf-grid">
+            <div class="kf-item"><span class="kf-icon">🌿</span><span class="kf-label">100% Natural</span><span class="kf-val">No artificial additives or preservatives</span></div>
+            <div class="kf-item"><span class="kf-icon">🔬</span><span class="kf-label">GMP Certified</span><span class="kf-val">Manufactured in certified facility</span></div>
+            <div class="kf-item"><span class="kf-icon">🏛️</span><span class="kf-label">Ayush Approved</span><span class="kf-val">Registered with Ministry of Ayush</span></div>
+            <div class="kf-item"><span class="kf-icon">🧪</span><span class="kf-label">Lab Tested</span><span class="kf-val">Quality verified at NABL labs</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer 
+      <div class="pd-disclaimer">
+        <p>⚠️ <strong>Medical Disclaimer:</strong> This medicine information is for educational purposes only. This is an Ayurvedic medicine. Use under the guidance of a qualified Ayurvedic practitioner. If symptoms persist, consult your physician. Keep out of reach of children. Not intended to diagnose, treat, cure, or prevent any disease.</p>
+      </div>
+    -->
+
+    </div><!-- /content left -->
+
+    <!-- RIGHT: Sidebar -->
+    <div class="sidebar">
+
+      <!-- FAQ -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">❓</span><h2>Frequently Asked</h2></div>
+        <div class="sec-body" style="padding-top:4px;">
+          <div id="faqItems"></div>
+        </div>
+      </div>
+
+      <!-- Related -->
+      <div class="sec-card">
+        <div class="sec-head"><span class="sec-icon">🌱</span><h2>Related Products</h2></div>
+        <div class="sec-body">
+          <div class="related-scroll" id="relatedList"></div>
+        </div>
+      </div>
+
+      <!-- Contact card -->
+      <div class="sec-card">
+        <div class="sec-body" style="text-align:center;">
+          <div style="font-size:2rem;margin-bottom:8px;">💬</div>
+          <h3 style="font-family:'Playfair Display',serif;color:#1a3c2b;margin-bottom:6px;font-size:1.05rem;">Have Questions?</h3>
+          <p style="font-size:.84rem;color:#666;margin-bottom:14px;">Our Ayurvedic experts are ready to help you choose the right medicine.</p>
+          <a id="contactWa" href="#" target="_blank" rel="noopener" style="display:block;background:#25d366;color:#fff;border-radius:10px;padding:12px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;text-align:center;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /content-grid -->
+</div><!-- /pd-page -->
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><div class="footer-logo" style="display:flex;align-items:center;gap:10px;"><img src="logo.jpg" alt="Logo" style="width:38px;height:38px;object-fit:contain;border-radius:50%;background:#fff;"> Krismaherbochem</div><p>Trusted Ayurvedic medicine brand. GMP &amp; Ayush certified manufacturer.</p></div>
+      <div class="footer-col"><h4>Products</h4><ul><li><a href="krimin.html">KRIMIN Syrup</a></li><li><a href="kridin.html">KRIDIN Cough Syrup</a></li><li><a href="krilive.html">KRILIVE Liver Syrup</a></li><li><a href="kridex.html">KRIDEX Syrup</a></li><li><a href="krizyme.html">KRIZYME Syrup</a></li><li><a href="kritol.html">KRITOL Oil</a></li></ul></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="products.html">All Products</a></li><li><a href="admin.html">Admin Panel</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><p>📧 info@krismaherbochem.com<br>📞 +91-9572242300<br>📍 India</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Krismaherbochem. All rights reserved. | Ayush Licensed</p><p>🌿 Natural &amp; Certified</p></div>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const WA_NUM = '919572242300';
+const DB_KEY = 'krisma_med_v4';
+const SLUGS   = {m1:'krimin.html',m2:'kridin.html',m3:'krilive.html',m4:'kridex.html',m5:'krizyme.html',m6:'kritol.html'};
+const CAT_STYLE = {syrup:{icon:'🍃',color:'#e8f5ec'},cough:{icon:'🌿',color:'#dff0e3'},liver:{icon:'🌱',color:'#f1f8e9'},enzyme:{icon:'🌾',color:'#f3e5f5'},oil:{icon:'🫙',color:'#fff8e1'},tablet:{icon:'💊',color:'#e3f2fd'},other:{icon:'🌻',color:'#fff3e0'}};
+
+function dbG(){try{return JSON.parse(localStorage.getItem(DB_KEY))||[];}catch{return[];}}
+function getImgs(m){return(m.images&&m.images.length)?m.images:(m.image?[{src:m.image}]:[]);}
+function gs(m){const c=CAT_STYLE[m.category]||CAT_STYLE.other;return{icon:m.icon||c.icon,color:m.color||c.color};}
+function ec(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function split(s){return(s||'').split(',').map(x=>x.trim()).filter(Boolean);}
+
+/* ── Gallery Slider ── */
+let gIdx=0, gTotal=0;
+
+function galRender(imgs, icon, color){
+  gTotal=imgs.length; gIdx=0;
+  const track=document.getElementById('galTrack');
+  const thumbRow=document.getElementById('thumbRow');
+  const dots=document.getElementById('galDots');
+  const count=document.getElementById('galCount');
+  const prev=document.getElementById('galPrev');
+  const next=document.getElementById('galNext');
+
+  track.innerHTML = imgs.length
+    ? imgs.map(im=>`<div class="main-img-slide" style="background:${color}"><img src="${ec(im.src)}" alt="Product" onerror="this.parentNode.innerHTML='<span style=font-size:7rem>${icon}</span>'"/></div>`).join('')
+    : `<div class="main-img-slide" style="background:${color}">${icon}</div>`;
+
+  if(imgs.length>1){
+    prev.style.display='flex'; next.style.display='flex';
+    count.style.display='block'; count.textContent=`1 / ${imgs.length}`;
+    dots.innerHTML=imgs.map((_,i)=>`<button class="gal-dot ${i===0?'on':''}" onclick="galGoto(${i})"></button>`).join('');
+    thumbRow.innerHTML=imgs.map((im,i)=>`<div class="gal-thumb ${i===0?'on':''}" onclick="galGoto(${i})">${im.src?`<img src="${ec(im.src)}" onerror="this.parentNode.innerHTML='${icon}'">`:`${icon}`}</div>`).join('');
+  } else {
+    thumbRow.innerHTML=''; dots.innerHTML='';
+  }
+
+  // Touch swipe
+  const wrap=document.querySelector('.main-img-wrap');
+  let sx=0;
+  wrap.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  wrap.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>28)galMove(dx<0?1:-1);},{passive:true});
+}
+
+function galMove(dir){
+  if(gTotal<=1)return;
+  gIdx=(gIdx+dir+gTotal)%gTotal;
+  galApply();
+}
+function galGoto(i){gIdx=i;galApply();}
+window.galMove=galMove; window.galGoto=galGoto;
+
+function galApply(){
+  document.getElementById('galTrack').style.transform=`translateX(-${gIdx*100}%)`;
+  document.querySelectorAll('.gal-dot').forEach((d,i)=>d.classList.toggle('on',i===gIdx));
+  document.querySelectorAll('.gal-thumb').forEach((t,i)=>{
+    t.classList.toggle('on',i===gIdx);
+    if(i===gIdx)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  });
+  const c=document.getElementById('galCount');
+  if(c)c.textContent=`${gIdx+1} / ${gTotal}`;
+}
+
+/* ── Page Load ── */
+function loadPage(){
+  const params=new URLSearchParams(window.location.search);
+  const id=params.get('id');
+  const all=dbG();
+  const m=id?all.find(x=>x.id===id):null;
+
+  if(!m){
+    document.getElementById('pdName').textContent='Product not found';
+    document.getElementById('pdTagline').textContent='Please go back to products.';
+    return;
+  }
+
+  /* ── SEO meta ── */
+  document.title=`${m.name} — Uses, Benefits, Dosage | Krismaherbochem`;
+  document.getElementById('pageTitle').textContent=`${m.name} | Krismaherbochem`;
+  document.getElementById('pageMeta').content=`${m.name} by Krismaherbochem: ${m.description||m.uses||''}`;
+  document.getElementById('bcName').textContent=m.name;
+
+  /* ── Gallery ── */
+  const s=gs(m);
+  galRender(getImgs(m),s.icon,s.color);
+
+  /* ── Title card ── */
+  document.getElementById('pdName').textContent=m.name;
+  document.getElementById('pdTagline').textContent=m.description||(m.uses||'').split(',')[0]||'';
+
+  /* ── Price ── */
+  if(m.price){
+    document.getElementById('priceMain').textContent=m.price.split('/')[0].trim();
+    const packPart=m.price.split('/')[1];
+    if(packPart){
+      document.getElementById('packInfo').textContent=`Pack Size: ${packPart.trim()}`;
+      document.getElementById('qsPack').textContent=packPart.trim();
+    }
+  } else {
+    document.getElementById('priceMain').textContent='Contact for Price';
+  }
+
+  /* ── Quick strip ── */
+  document.getElementById('qsForm').textContent=m.category.charAt(0).toUpperCase()+m.category.slice(1);
+
+  /* ── WhatsApp links ── */
+  const waUrl=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Hello! I want to enquire about *${m.name}* by Krismaherbochem. Please share details and pricing.`)}`;
+  document.getElementById('waBtn').href=waUrl;
+  document.getElementById('contactWa').href=waUrl;
+
+  /* ── Uses ── */
+  const uses=split(m.uses);
+  document.getElementById('usesList').innerHTML=uses.length
+    ?uses.map(u=>`<li>${ec(u)}</li>`).join('')
+    :`<li>${ec(m.uses||'See product label')}</li>`;
+
+  /* ── Benefits ── */
+  const benes=split(m.benefits);
+  document.getElementById('benefitsList').innerHTML=benes.length
+    ?benes.map(b=>`<li>${ec(b)}</li>`).join('')
+    :`<li>${ec(m.benefits||'See product label')}</li>`;
+
+  /* ── Ingredients ── */
+  const ings=split(m.ingredients);
+  const ingRoles={
+    'Vidanga':'Primary anthelmintic','Tulsi':'Antimicrobial, immunomodulator',
+    'Vasaka':'Bronchodilator, expectorant','Mulethi':'Throat soother, demulcent',
+    'Adrak':'Anti-inflammatory, warming','Kutki':'Hepatoprotective',
+    'Bhumi Amla':'Anti-hepatitis, regenerative','Punarnava':'Diuretic, liver support',
+    'Kalmegh':'Liver stimulant','Ajwain':'Carminative, digestive',
+    'Nirgundi':'Anti-inflammatory, analgesic','Camphor':'Counter-irritant, analgesic',
+    'Papain':'Proteolytic enzyme','Bromelain':'Anti-inflammatory enzyme',
+  };
+  document.getElementById('ingGrid').innerHTML=ings.length
+    ?ings.map(i=>{const name=i.split('(')[0].trim();const role=ingRoles[name]||'Ayurvedic herb';return`<div class="ing-card"><div class="ing-name">${ec(i)}</div><div class="ing-role">${ec(role)}</div></div>`;}).join('')
+    :`<div class="ing-card"><div class="ing-name">Natural Ayurvedic Herbs</div><div class="ing-role">Premium quality ingredients</div></div>`;
+
+  /* ── Dosage ── */
+  const doseRows = m.dosage
+    ? m.dosage.split('|').map(d=>{
+        const parts=d.trim().split(':');
+        const group=parts[0]?.trim()||'';
+        const dose=parts.slice(1).join(':').trim()||d.trim();
+        return group&&dose
+          ?`<tr><td style="font-weight:600;">${ec(group)}</td><td>${ec(dose)}</td></tr>`
+          :`<tr><td colspan="2">${ec(d.trim())}</td></tr>`;
+      }).join('')
+    :'<tr><td colspan="2">As directed by your Ayurvedic physician.</td></tr>';
+  document.getElementById('doseTable').innerHTML=
+    `<thead><tr><th>Age Group / Condition</th><th>Recommended Dose</th></tr></thead><tbody>${doseRows}</tbody>`;
+
+  /* ── FAQ ── */
+  const faqs=[
+    {q:`What is ${m.name} used for?`,a:split(m.uses).slice(0,3).join(', ')||(m.uses||'See label')},
+    {q:`Is ${m.name} safe for children?`,a:'Yes, when taken at the correct age-appropriate dosage. Consult a qualified Ayurvedic physician for children under 2 years.'},
+    {q:`How long should I take ${m.name}?`,a:'Duration depends on your condition. Typically 4–8 weeks. Follow your Ayurvedic physician\'s guidance for best results.'},
+    {q:`Are there side effects of ${m.name}?`,a:`${m.name} is an Ayurvedic formulation and is generally well-tolerated. Consult your physician if you notice any discomfort.`},
+    {q:'Can I take this with other medicines?',a:'Consult your Ayurvedic physician before combining with other medications, especially allopathic prescriptions.'},
+  ];
+  document.getElementById('faqItems').innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item2" id="faq${i}">
+      <button class="faq-q2" onclick="toggleFaq(${i})">
+        <span>${ec(f.q)}</span>
+        <span class="fq-arrow">+</span>
+      </button>
+      <div class="faq-a2"><p>${ec(f.a)}</p></div>
+    </div>`).join('');
+
+  /* ── Related ── */
+  const related=all.filter(x=>x.id!==m.id).slice(0,5);
+  document.getElementById('relatedList').innerHTML=related.map(r=>{
+    const rs=gs(r);const ri=getImgs(r);const firstSrc=ri.length?ri[0].src:'';
+    const href=SLUGS[r.id]?SLUGS[r.id]:`product-detail.html?id=${r.id}`;
+    return`<a href="${href}" class="rel-card">
+      <div class="rel-img" style="background:${rs.color}">
+        ${firstSrc?`<img src="${ec(firstSrc)}" onerror="this.parentNode.innerHTML='${rs.icon}'">`:`${rs.icon}`}
+      </div>
+      <div class="rel-info">
+        <h4>${ec(r.name)}</h4>
+        <p>${ec(r.category)} · ${ec(r.price||'—')}</p>
+      </div>
+    </a>`;
+  }).join('');
+}
+
+function toggleFaq(i){
+  const el=document.getElementById('faq'+i);
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.faq-item2').forEach(x=>x.classList.remove('open'));
+  if(!was)el.classList.add('open');
+}
+
+function showCopied(btn){
+  btn.textContent='✅ Added to Enquiry!';
+  btn.style.background='#1a3c2b';
+  setTimeout(()=>{btn.innerHTML='🛒 Add to Enquiry';btn.style.background='';},2000);
+}
+
+function doMobSearch(q){
+  const res=document.getElementById('mobileSearchResults');
+  if(!q.trim()){res.classList.remove('active');return;}
+  const meds=dbG().filter(m=>m.name.toLowerCase().includes(q.toLowerCase())||m.category.toLowerCase().includes(q.toLowerCase()));
+  if(!meds.length){res.classList.remove('active');return;}
+  res.innerHTML=meds.map(m=>{
+    const href=SLUGS[m.id]?SLUGS[m.id]:`product-detail.html?id=${m.id}`;
+    return`<a class="search-result-item" href="${href}"><span class="sri-icon">${m.icon||'🌿'}</span><span class="sri-text"><strong>${ec(m.name)}</strong><span>${ec(m.category)}</span></span></a>`;
+  }).join('');
+  res.classList.add('active');
+}
+
+loadPage();
+</script>
+</body>
+</html>

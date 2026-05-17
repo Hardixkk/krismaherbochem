@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Krismaherbochem</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Image upload box ── */
+    .img-upload-box {
+      border: 2px dashed var(--green-light); border-radius: 10px;
+      padding: 20px 16px; text-align: center; cursor: pointer;
+      background: var(--green-pale); transition: all .22s;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .img-upload-box:hover { border-color: var(--green-mid); background: #d8eedd; }
+    .img-upload-box.drag-over { border-color: var(--green-dark); background: #c8e6c9; transform: scale(1.01); }
+    .img-upload-icon { font-size: 1.8rem; line-height: 1; }
+    .img-upload-text { font-size: .88rem; font-weight: 600; color: var(--green-mid); }
+    .img-upload-hint { font-size: .74rem; color: var(--text-light); }
+    .admin-login-overlay {
+      position: fixed; inset: 0; background: var(--green-dark);
+      display: flex; align-items: center; justify-content: center; z-index: 9999;
+    }
+    .login-box {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 48px 40px; width: 100%; max-width: 400px; text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-box .logo-leaf { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+    .login-box h2 { margin-bottom: 8px; }
+    .login-box p { font-size: .9rem; color: var(--text-light); margin-bottom: 28px; }
+    .login-box input {
+      width: 100%; padding: 12px 16px; border: 1.5px solid #e0e0e0;
+      border-radius: 8px; font-size: 1rem; font-family: 'DM Sans', sans-serif;
+      margin-bottom: 14px; outline: none; transition: var(--transition);
+    }
+    .login-box input:focus { border-color: var(--green-mid); }
+    .login-box button {
+      width: 100%; padding: 13px; background: var(--green-mid); color: var(--white);
+      border: none; border-radius: 8px; font-size: 1rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; transition: var(--transition);
+    }
+    .login-box button:hover { background: var(--green-dark); }
+    .login-error { color: #c62828; font-size: .88rem; margin-top: 10px; }
+    .img-preview { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; margin-right: 12px; border: 1px solid var(--green-pale); }
+    .tbl-name { font-weight: 600; color: var(--green-dark); }
+    .empty-admin { text-align: center; padding: 48px; color: var(--text-light); }
+    .empty-admin span { font-size: 3rem; display: block; margin-bottom: 12px; }
+    .admin-stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .stat-card { background: var(--green-pale); border-radius: var(--radius); padding: 16px 24px; }
+    .stat-card strong { display: block; font-size: 1.5rem; color: var(--green-dark); font-family: 'Playfair Display', serif; }
+    .stat-card span { font-size: .8rem; color: var(--text-light); }
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--green-pale); padding-bottom: 0; }
+    .tab-btn {
+      padding: 10px 20px; border: none; background: none; font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; font-weight: 500; cursor: pointer; color: var(--text-light);
+      border-bottom: 2px solid transparent; margin-bottom: -2px; transition: var(--transition);
+    }
+    .tab-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); font-weight: 600; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .search-admin {
+      padding: 10px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; width: 260px; outline: none;
+      transition: var(--transition); margin-bottom: 16px;
+    }
+    .search-admin:focus { border-color: var(--green-mid); }
+  </style>
+</head>
+<body>
+
+<!-- Login Overlay -->
+<div class="admin-login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <span class="logo-leaf">🌿</span>
+    <h2>Admin Panel</h2>
+    <p>Krismaherbochem — Medicine Management System</p>
+    <input type="text" id="loginUser" placeholder="Username" />
+    <input type="password" id="loginPass" placeholder="Password" />
+    <button onclick="doLogin()">Login →</button>
+    <p class="login-error" id="loginError"></p>
+    <p style="margin-top:20px;font-size:.8rem;color:var(--text-light);"></p>
+  </div>
+</div>
+
+<!-- Admin App -->
+<div id="adminApp" style="display:none;">
+
+<div class="admin-header">
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+    <h1>🌿 Krismaherbochem Admin</h1>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="index.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4);padding:8px 18px;font-size:.88rem;">← Website</a>
+      <button onclick="doLogout()" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 18px;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="admin-body">
+
+    <!-- Form Panel -->
+    <div class="admin-form-panel">
+      <h2 id="formTitle">➕ Add New Medicine</h2>
+      <div id="formMsg"></div>
+      <input type="hidden" id="editId" />
+
+      <div class="form-group">
+        <label>Medicine Name *</label>
+        <input type="text" id="fName" placeholder="e.g. KRIMIN Syrup" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" id="fCategory" placeholder="e.g. Syrup, Oil, Tablet" />
+      </div>
+      <div class="form-group">
+        <label>Uses *</label>
+        <textarea id="fUses" placeholder="What is this medicine used for?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Benefits *</label>
+        <textarea id="fBenefits" placeholder="Key benefits of this medicine"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Key Ingredients</label>
+        <textarea id="fIngredients" placeholder="Main Ayurvedic ingredients"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Dosage</label>
+        <textarea id="fDosage" placeholder="Dosage instructions for different age groups"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Product Images <span style="font-weight:400;color:var(--text-light);font-size:.78rem;">(up to 6 &middot; shown in 1:1 square)</span></label>
+        <div id="imgGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;">
+          <label for="fImageFile" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 14px;border:2px dashed var(--green-light);border-radius:10px;background:var(--green-pale);cursor:pointer;font-size:.8rem;font-weight:600;color:var(--green-mid);transition:.2s;min-width:110px;text-align:center;-webkit-tap-highlight-color:transparent;">
+            <span style="font-size:1.4rem;">&#128247;</span>
+            Upload Image
+            <span style="font-weight:400;color:#888;font-size:.7rem;">from device</span>
+          </label>
+          <input type="file" id="fImageFile" accept="image/*" multiple
+                 style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1;"
+                 onchange="handleDeviceImages(this)" />
+          <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;">
+            <input type="url" id="fImageUrl" placeholder="Or paste image URL..."
+                   style="width:100%;padding:9px 11px;border:1.5px solid #e0e0e0;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.84rem;outline:none;transition:.2s;"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();addUrlImage();}"
+                   onfocus="this.style.borderColor='var(--green-mid)'"
+                   onblur="this.style.borderColor='#e0e0e0'" />
+            <button onclick="addUrlImage()" style="padding:8px;background:var(--green-mid);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;">+ Add URL</button>
+          </div>
+        </div>
+        <p style="font-size:.74rem;color:#aaa;margin-top:6px;">Images display in 1:1 square. First image is the main product image shown on cards.</p>
+        <input type="hidden" id="fImages" />
+        <input type="hidden" id="fImage" />
+      </div>
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="text" id="fPrice" placeholder="e.g. ₹120 / 200ml" />
+      </div>
+
+      <button class="admin-btn admin-btn-primary" onclick="saveMedicine()">💾 Save Medicine</button>
+      <button class="admin-btn admin-btn-secondary" onclick="resetForm()">✖ Clear Form</button>
+    </div>
+
+    <!-- Table Panel -->
+    <div class="admin-table-panel">
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('all', this)">All Medicines</button>
+        <button class="tab-btn" onclick="switchTab('syrup', this)">Syrups</button>
+        <button class="tab-btn" onclick="switchTab('oil', this)">Oils</button>
+        <button class="tab-btn" onclick="switchTab('other', this)">Others</button>
+      </div>
+
+      <input type="text" class="search-admin" id="adminSearch" placeholder="🔍 Search medicines…" oninput="renderTable()" />
+
+      <div id="tableContainer"></div>
+    </div>
+
+  </div>
+</div>
+</div><!-- /adminApp -->
+
+<script>
+// ── Auth ──
+const ADMIN_USER = 'Smartyaman';
+const ADMIN_PASS = 'Smartyaman@123';
+const SESSION_KEY = 'krismaherbochem_admin_session';
+const STORE_KEY   = 'krismaherbochem_medicines';
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value.trim();
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    sessionStorage.setItem(SESSION_KEY, '1');
+    document.getElementById('loginOverlay').style.display = 'none';
+    document.getElementById('adminApp').style.display = 'block';
+    initAdmin();
+  } else {
+    document.getElementById('loginError').textContent = '❌ Invalid credentials. Try admin / admin123';
+  }
+}
+
+function doLogout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+
+// Allow Enter key on login
+['loginUser','loginPass'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+});
+
+// Check session on load
+if (sessionStorage.getItem(SESSION_KEY)) {
+  document.getElementById('loginOverlay').style.display = 'none';
+  document.getElementById('adminApp').style.display = 'block';
+  initAdmin();
+}
+
+// ── Data ──
+function getData() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch { return []; }
+}
+function setData(arr) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(arr));
+}
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+// ── Init ──
+let currentTab = 'all';
+
+function initAdmin() {
+  // Seed default medicines if empty
+  if (!getData().length) {
+    setData([
+      { id: genId(), name: 'KRIMIN Syrup', category: 'syrup', uses: 'Deworming, intestinal worm infestations (roundworms, tapeworms, hookworms)', benefits: 'Kills & expels worms, improves appetite, safe for children', ingredients: 'Vidanga, Palash Beej, Tulsi, Ajwain, Neem Patra, Haldi', dosage: 'Adults: 15ml twice daily | Children (5-12yr): 10ml twice daily | Children (2-5yr): 5ml twice daily', image: '', price: '₹90 / 200ml' },
+      { id: genId(), name: 'KRIDIN Cough Syrup', category: 'cough', uses: 'Dry and wet cough, throat irritation, bronchitis, respiratory congestion', benefits: 'Soothes throat, expectorant action, no drowsiness, safe for children', ingredients: 'Vasaka, Tulsi, Mulethi, Adrak, Pipali, Honey, Kantakari', dosage: 'Adults: 15ml three times daily | Children (5-12yr): 10ml three times daily', image: '', price: '₹85 / 200ml' },
+      { id: genId(), name: 'KRILIVE Liver Syrup', category: 'liver', uses: 'Fatty liver, hepatitis adjunct, jaundice, elevated SGPT/SGOT, liver detox', benefits: 'Hepatoprotective, reduces liver enzymes, improves appetite, detoxifies', ingredients: 'Kutki, Bhumi Amla, Punarnava, Kalmegh, Triphala, Rohitaka, Kasni', dosage: 'Adults: 15-20ml twice daily | Children (5-12yr): 10ml twice daily', image: '', price: '₹120 / 200ml' },
+      { id: genId(), name: 'KRIDEX Syrup', category: 'syrup', uses: 'Indigestion, poor appetite, bloating, gas, constipation, malabsorption', benefits: 'Stimulates digestive enzymes, improves appetite, reduces bloating', ingredients: 'Ajwain, Saunf, Jeera, Haritaki, Shatavari, Dhania, Pippali', dosage: 'Adults: 15-20ml twice daily before meals', image: '', price: '₹95 / 200ml' },
+      { id: genId(), name: 'KRIZYME Syrup', category: 'enzyme', uses: 'IBS, indigestion, acidity, post-antibiotic gut restoration, malabsorption', benefits: 'Enzyme support, gut microbiome restoration, reduces acidity', ingredients: 'Papain, Bromelain, Triphala, Yashtimadhu, Shatavari, Amla, Baheda', dosage: 'Adults: 15-20ml twice daily after meals', image: '', price: '₹130 / 200ml' },
+      { id: genId(), name: 'KRITOL Oil', category: 'oil', uses: 'Arthritis, joint pain, muscle soreness, back pain, sports injuries, sciatica', benefits: 'Fast pain relief, anti-inflammatory, warming, improves circulation', ingredients: 'Nirgundi, Mahanarayan Tail, Camphor, Eucalyptus Oil, Sesame Oil, Shallaki, Ashwagandha', dosage: 'Apply topically and massage 5-10 min twice daily. External use only.', image: '', price: '₹140 / 100ml' },
+    ]);
+  }
+  renderStats();
+  renderTable();
+}
+
+// ── Render Stats ──
+function renderStats() {
+  const data = getData();
+  const cats = [...new Set(data.map(m => m.category))];
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card"><strong>${data.length}</strong><span>Total Medicines</span></div>
+    <div class="stat-card"><strong>${cats.length}</strong><span>Categories</span></div>
+    <div class="stat-card"><strong>${data.filter(m=>m.image).length}</strong><span>With Images</span></div>
+  `;
+}
+
+// ── Render Table ──
+function renderTable() {
+  const data = getData();
+  const q = (document.getElementById('adminSearch')?.value || '').toLowerCase();
+  const filtered = data.filter(m => {
+    const matchTab = currentTab === 'all' || m.category === currentTab ||
+      (currentTab === 'other' && !['syrup','oil','cough','liver','enzyme'].includes(m.category));
+    const matchQ = !q || m.name.toLowerCase().includes(q) || m.uses.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
+    return matchTab && matchQ;
+  });
+
+  if (!filtered.length) {
+    document.getElementById('tableContainer').innerHTML = `<div class="empty-admin"><span>🌿</span>No medicines found. Add one using the form!</div>`;
+    return;
+  }
+
+  document.getElementById('tableContainer').innerHTML = `
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Medicine</th>
+          <th>Category</th>
+          <th>Uses</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.map(m => `
+          <tr>
+            <td>
+              <div style="display:flex;align-items:center;">
+                ${m.image ? `<img src="${m.image}" class="img-preview" alt="${m.name}" onerror="this.style.display='none'" />` : '<span style="font-size:1.8rem;margin-right:12px;">🌿</span>'}
+                <span class="tbl-name">${escHtml(m.name)}</span>
+              </div>
+            </td>
+            <td><span class="product-tag">${escHtml(m.category || '—')}</span></td>
+            <td style="max-width:220px;"><span title="${escHtml(m.uses)}">${escHtml((m.uses||'').substring(0,70))}${m.uses?.length>70?'…':''}</span></td>
+            <td>${escHtml(m.price || '—')}</td>
+            <td>
+              <div class="tbl-actions">
+                <button class="tbl-edit" onclick="editMedicine('${m.id}')">✏️ Edit</button>
+                <button class="tbl-delete" onclick="deleteMedicine('${m.id}', '${escHtml(m.name)}')">🗑️ Delete</button>
+              </div>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ── Save ──
+function saveMedicine() {
+  const name = document.getElementById('fName').value.trim();
+  const uses = document.getElementById('fUses').value.trim();
+  const benefits = document.getElementById('fBenefits').value.trim();
+  if (!name || !uses || !benefits) { showMsg('error', '❌ Name, Uses and Benefits are required.'); return; }
+
+  const medicine = {
+    id: document.getElementById('editId').value || genId(),
+    name,
+    category: document.getElementById('fCategory').value.trim().toLowerCase() || 'other',
+    uses,
+    benefits,
+    ingredients: document.getElementById('fIngredients').value.trim(),
+    dosage: document.getElementById('fDosage').value.trim(),
+    images: getImages(),
+    image: getImages().length ? getImages()[0].src : '',
+    price: document.getElementById('fPrice').value.trim(),
+    updatedAt: new Date().toLocaleString('en-IN'),
+  };
+
+  const data = getData();
+  const existingIdx = data.findIndex(m => m.id === medicine.id);
+  if (existingIdx >= 0) { data[existingIdx] = medicine; showMsg('success', '✅ Medicine updated successfully!'); }
+  else { data.unshift(medicine); showMsg('success', '✅ Medicine added successfully!'); }
+
+  setData(data);
+  resetForm();
+  renderStats();
+  renderTable();
+}
+
+// ── Edit ──
+function editMedicine(id) {
+  const m = getData().find(m => m.id === id);
+  if (!m) return;
+  document.getElementById('editId').value = m.id;
+  document.getElementById('fName').value = m.name;
+  document.getElementById('fCategory').value = m.category;
+  document.getElementById('fUses').value = m.uses;
+  document.getElementById('fBenefits').value = m.benefits;
+  document.getElementById('fIngredients').value = m.ingredients;
+  document.getElementById('fDosage').value = m.dosage;
+  document.getElementById('fPrice').value = m.price;
+  document.getElementById('formTitle').textContent = '✏️ Edit Medicine';
+
+  // Restore images array
+  const imgs = m.images && m.images.length ? m.images
+    : m.image ? [{ src: m.image, type: m.image.startsWith('data:') ? 'file' : 'url' }]
+    : [];
+  document.getElementById('fImages').value = JSON.stringify(imgs);
+  document.getElementById('fImage').value = imgs.length ? imgs[0].src : '';
+  renderImgGrid();
+
+  document.querySelector('.admin-form-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── Delete ──
+function deleteMedicine(id, name) {
+  if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+  setData(getData().filter(m => m.id !== id));
+  showMsg('success', `🗑️ "${name}" deleted.`);
+  renderStats();
+  renderTable();
+}
+
+// ── MULTI-IMAGE SYSTEM ──
+// images stored as JSON array in fImages hidden input
+// each item: { src: "base64orURL", type: "file"|"url" }
+
+const MAX_IMAGES = 6;
+
+function getImages() {
+  try { return JSON.parse(document.getElementById('fImages').value) || []; }
+  catch { return []; }
+}
+function setImages(arr) {
+  document.getElementById('fImages').value = JSON.stringify(arr);
+  // Keep legacy fImage = first image for backwards compat
+  document.getElementById('fImage').value = arr.length ? arr[0].src : '';
+  renderImgGrid();
+}
+
+function renderImgGrid() {
+  const imgs = getImages();
+  const grid = document.getElementById('imgGrid');
+  if (!imgs.length) { grid.innerHTML = ''; return; }
+
+  grid.innerHTML = imgs.map((img, i) => `
+    <div style="position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;border:2px solid var(--green-pale);background:#f5f5f5;">
+      <img src="${img.src}" alt="Image ${i+1}"
+           style="width:100%;height:100%;object-fit:cover;display:block;"
+           onerror="this.parentNode.style.background='#fee';this.style.display='none';" />
+      ${i === 0 ? '<span style="position:absolute;top:4px;left:4px;background:var(--green-mid);color:#fff;font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:50px;">Main</span>' : ''}
+      <button onclick="removeImage(${i})"
+              style="position:absolute;top:4px;right:4px;background:rgba(198,40,40,.9);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;font-weight:700;">✕</button>
+      ${imgs.length > 1 && i > 0 ? `<button onclick="moveImageLeft(${i})" style="position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:.7rem;cursor:pointer;">←</button>` : ''}
+      ${imgs.length > 1 && i < imgs.length-1 ? `<button onclick="moveImageRight(${i})" style="position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:50%;width:20px;height:20px;font-size:.7rem;cursor:pointer;">→</button>` : ''}
+    </div>`).join('');
+}
+
+function removeImage(i) {
+  const imgs = getImages();
+  imgs.splice(i, 1);
+  setImages(imgs);
+}
+
+function moveImageLeft(i) {
+  const imgs = getImages();
+  [imgs[i-1], imgs[i]] = [imgs[i], imgs[i-1]];
+  setImages(imgs);
+}
+
+function moveImageRight(i) {
+  const imgs = getImages();
+  [imgs[i], imgs[i+1]] = [imgs[i+1], imgs[i]];
+  setImages(imgs);
+}
+
+// Device upload — supports multiple file select
+function handleDeviceImages(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const imgs = getImages();
+  const remaining = MAX_IMAGES - imgs.length;
+  if (remaining <= 0) { showMsg('error', `❌ Maximum ${MAX_IMAGES} images allowed. Remove one first.`); input.value=''; return; }
+
+  const toProcess = files.slice(0, remaining);
+  let processed = 0;
+
+  toProcess.forEach(file => {
+    if (file.size > 2 * 1024 * 1024) { showMsg('error', `❌ "${file.name}" is too large (max 2MB).`); processed++; return; }
+    if (!file.type.startsWith('image/')) { processed++; return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      imgs.push({ src: e.target.result, type: 'file' });
+      processed++;
+      if (processed === toProcess.length) {
+        setImages(imgs);
+        showMsg('success', `✅ ${toProcess.length} image(s) added!`);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value = '';
+}
+
+// URL add
+function addUrlImage() {
+  const input = document.getElementById('fImageUrl');
+  const url = input.value.trim();
+  if (!url) { showMsg('error', '❌ Please enter an image URL.'); return; }
+  if (!url.startsWith('http')) { showMsg('error', '❌ URL must start with http:// or https://'); return; }
+  const imgs = getImages();
+  if (imgs.length >= MAX_IMAGES) { showMsg('error', `❌ Maximum ${MAX_IMAGES} images allowed.`); return; }
+  // Check duplicate
+  if (imgs.find(im => im.src === url)) { showMsg('error', '❌ This image is already added.'); return; }
+  imgs.push({ src: url, type: 'url' });
+  setImages(imgs);
+  input.value = '';
+  showMsg('success', '✅ Image URL added!');
+}
+
+// Clear all images
+function clearImage() {
+  setImages([]);
+  document.getElementById('fImageUrl').value = '';
+  document.getElementById('fImageFile').value = '';
+}
+
+// Drag & drop on upload label
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('fImageFile');
+  if (!box) return;
+  const label = document.querySelector('label[for="fImageFile"]');
+  if (!label) return;
+  ['dragenter','dragover'].forEach(ev => label.addEventListener(ev, e => { e.preventDefault(); label.style.background='#c8e6c9'; label.style.borderColor='var(--green-dark)'; }));
+  ['dragleave','drop'].forEach(ev => label.addEventListener(ev, e => { e.preventDefault(); label.style.background=''; label.style.borderColor=''; }));
+  label.addEventListener('drop', e => {
+    e.preventDefault();
+    const dt = new DataTransfer();
+    Array.from(e.dataTransfer.files).forEach(f => dt.items.add(f));
+    box.files = dt.files;
+    handleDeviceImages(box);
+  });
+});
+
+// ── Helpers ──
+function resetForm() {
+  ['editId','fName','fCategory','fUses','fBenefits','fIngredients','fDosage','fPrice','fImages','fImage'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  clearImage();
+  document.getElementById('formTitle').textContent = '➕ Add New Medicine';
+  document.getElementById('formMsg').innerHTML = '';
+}
+
+function showMsg(type, text) {
+  const el = document.getElementById('formMsg');
+  el.innerHTML = `<div class="admin-msg ${type}">${text}</div>`;
+  setTimeout(() => { el.innerHTML = ''; }, 4000);
+}
+
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+</script>
+</body>
+</html>
